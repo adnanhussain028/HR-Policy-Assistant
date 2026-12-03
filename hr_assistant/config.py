@@ -10,6 +10,7 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 JINA_API_KEY = os.getenv("JINA_API_KEY")
+LLMGATEWAY_API_KEY = os.getenv("LLMGATEWAY_API_KEY")
 
 # GUARD MODEL
 
@@ -40,7 +41,7 @@ QDRANT_COLLECTION_NAME = os.getenv("QDRANT_COLLECTION_NAME", "hr_policy")
 ##MODELS
 # LLM AND EMBEDDING MODEL 
 
-LLM_MODEL_NAME = "openai/gpt-oss-20b"
+LLM_MODEL_NAME = "gpt-oss-20b"
 
 EMBEDDING_MODEL_NAME = "jina-embeddings-v2-base-en"
 
@@ -64,7 +65,12 @@ SYSTEM_PROMPT = (
 
 def check_api_keys() -> None:
     """Stop early with a clear message if a required API key is missing."""
+
     if not GROQ_API_KEY:
         raise ValueError("Missing GROQ_API_KEY. Please add it to your .env file.")
+
+    if not LLMGATEWAY_API_KEY:
+        raise ValueError("Missing LLMGATEWAY_API_KEY. Please add it to your .env file.")
+
     if not JINA_API_KEY:
         raise ValueError("Missing JINA_API_KEY. Please add it to your .env file.")
