@@ -37,18 +37,17 @@ def build_vector_store(chunks):
 
 def load_vector_store():
     """
-    Connect to a Qdrant Cloud 
-    collection that was already built before.
-    ."""
-    logger.info("Connecting to qdrant cloud")
+    Connect to an existing Qdrant Cloud collection.
+    """
+    logger.info("Connecting to Qdrant Cloud collection '%s'", config.QDRANT_COLLECTION_NAME)
+
     embeddings_model = get_embeddings_model()
-    # allow_dangerous_deserialization is safe here because we only ever load
-    # an index that this same app created and saved.
-    return QdrantVectorStore.from_documents(
+
+    return QdrantVectorStore.from_existing_collection(
         embedding=embeddings_model,
-        url = config.QDRANT_URL,
-        api_key= config.QDRANT_API_KEY,
-        collection_name = config.QDRANT_COLLECTION_NAME  
+        url=config.QDRANT_URL,
+        api_key=config.QDRANT_API_KEY,
+        collection_name=config.QDRANT_COLLECTION_NAME
     )
 
 # check if vector store exists
