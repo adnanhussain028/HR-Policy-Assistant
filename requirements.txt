@@ -22,5 +22,8 @@ ipykernel
 #web app
 streamlit
 
-#llm gateways
+#llm gateways (every gateway gives us openai compatible code)
 langchain-openai
+
+#evaluations
+openevals

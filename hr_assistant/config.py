@@ -11,10 +11,13 @@ load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 JINA_API_KEY = os.getenv("JINA_API_KEY")
 LLMGATEWAY_API_KEY = os.getenv("LLMGATEWAY_API_KEY")
+JUDGE_GROQ_API_KEY = os.getenv("JUDGE_GROQ_API_KEY")
 
 # GUARD MODEL
-
 GUARD_MODEL_NAME = "openai/gpt-oss-safeguard-20b"
+
+# JUDGE MODEL
+JUDGE_MODEL_NAME = "openai/gpt-oss-20b"
 
 # TRACING
 LANGSMITH_TRACING = os.getenv("LANGSMITH_TRACING", "false")
