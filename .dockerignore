@@ -1,0 +1,27 @@
+
+# Secrets
+.env
+.env.docker
+
+# Virtual environments
+basicragenv/
+rbemv/
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Runtime logs
+logs/
+
+# Git
+.git/
+.gitignore
+
+# Development files
+rag.ipynb
+.ipynb_checkpoints/
+docs/
+README.md
