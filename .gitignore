@@ -8,3 +8,7 @@ data\faiss_index
 # Log files
 logs/
 *.log
+
+#aws secrets
+hr-rag_accessKeys.csv
+key-to-connect.pem
